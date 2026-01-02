@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout - User Profile Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <i class="fas fa-sign-out-alt"></i>
+        <h2>Logged Out Successfully</h2>
+        <p>Thank you for using our service</p>
+      </div>
+      
+      <div class="logout-content">
+        <div class="success-message">
+          <i class="fas fa-check-circle"></i>
+          <p>You have been successfully logged out of your account.</p>
+        </div>
+        
+        <div class="logout-actions">
+          <a href="/login" class="btn-primary">
+            <i class="fas fa-sign-in-alt"></i>
+            Sign In Again
+          </a>
+          
+          <a href="/register" class="btn-secondary">
+            <i class="fas fa-user-plus"></i>
+            Create New Account
+          </a>
+        </div>
+        
+        <div class="logout-info">
+          <h4>Security Tips:</h4>
+          <ul>
+            <li>Always log out from shared computers</li>
+            <li>Clear your browser history if using a public computer</li>
+            <li>Keep your password secure and don't share it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <style>
+    .logout-content {
+      text-align: center;
+      padding: 20px 0;
+    }
+    
+    .success-message {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 8px;
+      color: #155724;
+    }
+    
+    .success-message i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    .logout-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .logout-actions .btn-primary,
+    .logout-actions .btn-secondary {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 180px;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .logout-actions .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .logout-actions .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .logout-actions .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    
+    .logout-actions .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+    }
+    
+    .logout-info {
+      text-align: left;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+    }
+    
+    .logout-info h4 {
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .logout-info ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    
+    .logout-info li {
+      margin: 8px 0;
+      color: #666;
+    }
+    
+    @media (max-width: 480px) {
+      .logout-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .logout-actions .btn-primary,
+      .logout-actions .btn-secondary {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</body>
+</html>

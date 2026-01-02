@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - User Profile Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-user-circle"></i>
+      <span>Profile Manager</span>
+    </div>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link">
+        <i class="fas fa-tachometer-alt"></i>
+        Dashboard
+      </a>
+      <a href="/profile" class="nav-link">
+        <i class="fas fa-user"></i>
+        Profile
+      </a>
+      <a href="/settings" class="nav-link active">
+        <i class="fas fa-cog"></i>
+        Settings
+      </a>
+      <a href="/logout" class="nav-link logout">
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1><i class="fas fa-cog"></i> Account Settings</h1>
+      <p>Manage your account preferences and security</p>
+    </div>
+
+    <div class="settings-container">
+      <!-- Security Settings -->
+      <div class="settings-card">
+        <div class="card-header">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Security Settings</h3>
+        </div>
+        
+        <form id="passwordForm" class="settings-form">
+          <div class="input-group">
+            <label for="currentPassword">Current Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="newPassword">New Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-key"></i>
+              <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" minlength="6" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirmNewPassword">Confirm New Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-key"></i>
+              <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Confirm new password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-shield-check"></i>
+            Update Password
+          </button>
+        </form>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="settings-card">
+        <div class="card-header">
+          <i class="fas fa-bell"></i>
+          <h3>Notification Preferences</h3>
+        </div>
+        
+        <form id="notificationForm" class="settings-form">
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="emailNotifications" checked>
+              <span class="toggle-slider"></span>
+              Email Notifications
+            </label>
+            <small>Receive updates via email</small>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="securityAlerts" checked>
+              <span class="toggle-slider"></span>
+              Security Alerts
+            </label>
+            <small>Get notified about security activities</small>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="profileUpdates">
+              <span class="toggle-slider"></span>
+              Profile Update Reminders
+            </label>
+            <small>Reminders to keep your profile updated</small>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-save"></i>
+            Save Preferences
+          </button>
+        </form>
+      </div>
+
+      <!-- Account Actions -->
+      <div class="settings-card danger-zone">
+        <div class="card-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>Danger Zone</h3>
+        </div>
+        
+        <div class="danger-actions">
+          <div class="danger-item">
+            <div class="danger-info">
+              <h4>Deactivate Account</h4>
+              <p>Temporarily disable your account. You can reactivate it anytime.</p>
+            </div>
+            <button class="btn-warning" onclick="confirmAction('deactivate')">
+              <i class="fas fa-user-slash"></i>
+              Deactivate
+            </button>
+          </div>
+
+          <div class="danger-item">
+            <div class="danger-info">
+              <h4>Delete Account</h4>
+              <p>Permanently delete your account and all data. This action cannot be undone.</p>
+            </div>
+            <button class="btn-danger" onclick="confirmAction('delete')">
+              <i class="fas fa-trash-alt"></i>
+              Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/settings.js"></script>
+</body>
+</html>
